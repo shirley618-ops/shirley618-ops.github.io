@@ -3,195 +3,333 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shirley | Portfolio</title>
+  <title>Shirley | Academic &amp; Technical Portfolio</title>
   <style>
     :root {
-      --bg: #f8f6fc;
+      --bg: #f6f3fc;
       --surface: #ffffff;
-      --accent: #6d4aff;
-      --accent-soft: #ede7ff;
-      --text: #1e1b2e;
-      --muted: #5a5475;
-      --border: #e4def5;
+      --surface-soft: #faf8ff;
+      --primary: #5b3df5;
+      --primary-dark: #4328c9;
+      --accent-soft: #ebe5ff;
+      --text: #1b1829;
+      --muted: #524c6e;
+      --border: #dfd8f3;
     }
 
     * {
       box-sizing: border-box;
     }
 
-    body {
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      max-width: 780px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.65;
-      color: var(--text);
-      background: linear-gradient(180deg, #efeaff 0%, var(--bg) 260px);
+    html {
+      scroll-behavior: smooth;
     }
 
-    header {
-      background: linear-gradient(135deg, #5b3df5, #8b5cf6);
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #e7dffb 0%, var(--bg) 320px);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+
+    .site-header {
+      background: linear-gradient(135deg, var(--primary), #7c5dfa);
       color: #ffffff;
       padding: 32px 28px;
-      border-radius: 14px;
-      margin-bottom: 24px;
-      box-shadow: 0 10px 25px rgba(109, 74, 255, 0.16);
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(91, 61, 245, 0.18);
+      margin-bottom: 20px;
     }
 
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 2rem;
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
 
-    .subtitle {
-      margin: 0 0 16px;
-      color: #f3efff;
+    .header-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .monogram-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .site-header h1 {
+      margin: 0;
+      font-size: 2.05rem;
+      line-height: 1.2;
+    }
+
+    .tagline {
+      margin: 0 0 18px;
+      color: #f2eeff;
       font-size: 1.05rem;
     }
 
-    .top-bar {
+    .nav-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      align-items: center;
     }
 
-    .pill-btn {
-      background: rgba(255, 255, 255, 0.18);
+    .nav-link {
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      background: rgba(255, 255, 255, 0.26);
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    main {
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
       padding: 7px 14px;
       border-radius: 999px;
       font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .pill-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
     }
 
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px 24px;
-      margin-bottom: 18px;
+    .filter-btn:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
     }
 
-    h2 {
-      margin-top: 0;
-      margin-bottom: 12px;
-      font-size: 1.2rem;
-      color: var(--accent);
+    .status-banner {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
     }
 
-    .skills {
+    .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .skill-tag {
+    .tag {
       background: var(--accent-soft);
-      color: #4a2fd6;
-      padding: 6px 13px;
+      color: var(--primary-dark);
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
     }
 
-    .project {
-      border-left: 4px solid var(--accent);
-      background: #fcfbff;
-      padding: 14px 16px;
-      border-radius: 8px;
-      margin-bottom: 12px;
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
     }
 
-    .project:last-child {
-      margin-bottom: 0;
+    .work-item {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 16px;
     }
 
-    .project h3 {
+    .work-item h3 {
       margin: 0 0 6px;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
     }
 
-    .project p {
-      margin: 0;
+    .work-item p {
+      margin: 0 0 10px;
       color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .meta {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary-dark);
     }
 
     a {
-      color: var(--accent);
+      color: var(--primary-dark);
       font-weight: 600;
-      text-decoration: none;
     }
 
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .note {
-      margin-top: 12px;
-      font-size: 0.9rem;
+    .site-footer {
+      text-align: center;
       color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 24px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Hello, I'm Shirley</h1>
-    <p class="subtitle">Tech Enthusiast</p>
-    <div class="top-bar">
-      <button class="pill-btn" id="focusBtn" type="button">Highlight Focus: Security &amp; Forensics</button>
-    </div>
-  </header>
+  <div class="container">
+    <header class="site-header">
+      <span class="eyebrow">Computer Security &amp; Forensics Student</span>
+      <div class="header-identity">
+        <div class="monogram-badge" aria-hidden="true">SR</div>
+        <h1>Shirley</h1>
+      </div>
+      <p class="tagline">Tech Enthusiast &bull; Learning HTML, CSS &amp; JavaScript</p>
+      <nav class="nav-row" aria-label="Primary sections">
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#work">Coursework &amp; Practice</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+    </header>
 
-  <section>
-    <h2>About Me</h2>
-    <p>I am studying Computer Security and Forensics, with a growing interest in digital forensics, network security, and foundational web technologies. I am currently learning HTML, CSS, and JavaScript to document my projects and build practical coding skills.</p>
-    <p class="note" id="focusNote"></p>
-  </section>
+    <main>
+      <section class="card" id="about">
+        <h2>About Me</h2>
+        <p>I am an undergraduate studying Computer Security and Forensics, with strong interest in digital forensics, network fundamentals, and practical security concepts. Alongside my coursework, I am actively learning HTML, CSS, and JavaScript to build clean web interfaces and document what I learn.</p>
+      </section>
 
-  <section>
-    <h2>Skills &amp; Focus Areas</h2>
-    <div class="skills">
-      <span class="skill-tag">HTML</span>
-      <span class="skill-tag">CSS</span>
-      <span class="skill-tag">JavaScript</span>
-      <span class="skill-tag">Computer Security &amp; Forensics</span>
-    </div>
-  </section>
+      <section class="card" id="skills">
+        <h2>Skills &amp; Focus Areas</h2>
+        <div class="controls" role="group" aria-label="Filter focus areas">
+          <button class="filter-btn active" type="button" data-view="all">All Areas</button>
+          <button class="filter-btn" type="button" data-view="security">Security &amp; Forensics</button>
+          <button class="filter-btn" type="button" data-view="web">Web Fundamentals</button>
+        </div>
+        <div class="status-banner" id="viewSummary">
+          Showing all areas: combining Computer Security and Forensics coursework with hands-on HTML, CSS, and JavaScript practice.
+        </div>
+        <div class="tags" id="skillTags">
+          <span class="tag" data-group="web">HTML5</span>
+          <span class="tag" data-group="web">CSS3</span>
+          <span class="tag" data-group="web">JavaScript</span>
+          <span class="tag" data-group="security">Digital Forensics</span>
+          <span class="tag" data-group="security">Network Fundamentals</span>
+        </div>
+      </section>
 
-  <section>
-    <h2>Projects &amp; Practice</h2>
-    <div class="project">
-      <h3>Personal Portfolio Page</h3>
-      <p>My first live webpage built while learning HTML, CSS, and JavaScript, hosted on GitHub Pages to document my coursework and early practice builds.</p>
-    </div>
-  </section>
+      <section class="card" id="work">
+        <h2>Coursework &amp; Practice</h2>
+        <div class="item-grid">
+          <article class="work-item">
+            <h3>GitHub Pages Portfolio</h3>
+            <p>Responsive static portfolio built with semantic HTML5, CSS custom properties and grid layout, and interactive JavaScript filtering, deployed via GitHub Pages.</p>
+            <span class="meta">HTML &bull; CSS &bull; JavaScript</span>
+          </article>
+          <article class="work-item">
+            <h3>Forensics &amp; Network Labs</h3>
+            <p>Practical lab exercises and system analysis notes focused on evidence handling, investigation workflows, and network structure.</p>
+            <span class="meta">Security &amp; Forensics</span>
+          </article>
+        </div>
+      </section>
 
-  <section>
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:yourname@example.com">shirleyrosy5@gmail.com</a></p>
-    <p>Find my work on <a href="https://github.com/shirley618-ops">GitHub</a>.</p>
-  </section>
+      <section class="card" id="contact">
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:your-email@example.com">shirleyrosy5@gmail.com</a></p>
+        <p>GitHub: <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">github.com/shirley618-ops</a></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Hosted on GitHub Pages &bull; Shirley's Portfolio</p>
+    </footer>
+  </div>
 
   <script>
-    const focusBtn = document.getElementById("focusBtn");
-    const focusNote = document.getElementById("focusNote");
-    let toggled = false;
+    const buttons = document.querySelectorAll(".filter-btn");
+    const tags = document.querySelectorAll("#skillTags .tag");
+    const summary = document.getElementById("viewSummary");
 
-    focusBtn.addEventListener("click", () => {
-      toggled = !toggled;
-      if (toggled) {
-        focusBtn.textContent = "Highlight Focus: HTML, CSS & JS";
-        focusNote.textContent = "Current focus: practicing front-end layout, styling, and interactive scripts on the web.";
-      } else {
-        focusBtn.textContent = "Highlight Focus: Security & Forensics";
-        focusNote.textContent = "Current focus: exploring digital forensics, security concepts, and hands-on lab work.";
-      }
+    const messages = {
+      all: "Showing all areas: combining Computer Security and Forensics coursework with hands-on HTML, CSS, and JavaScript practice.",
+      security: "Security & Forensics focus: developing analytical precision around digital evidence, systems, and network fundamentals.",
+      web: "Web Fundamentals focus: practicing semantic HTML structure, responsive CSS layout, and interactive JavaScript."
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selected = btn.dataset.view;
+
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        tags.forEach((tag) => {
+          const matches = selected === "all" || tag.dataset.group === selected;
+          tag.style.display = matches ? "inline-block" : "none";
+        });
+
+        summary.textContent = messages[selected];
+      });
     });
   </script>
 </body>
